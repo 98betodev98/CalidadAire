@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sistema de Monitoreo de Calidad del Aire</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="css/estilos.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+
+                🌎 Sistema de Monitoreo de Calidad del Aire
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarPrincipal">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item me-2">
+
+                        <a class="btn btn-light btn-sm"
+                        href="index.html">
+
+                            📡 Tiempo Real
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="btn btn-warning btn-sm"
+                        href="historial.html">
+
+                            📊 Historial
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <div class="container py-4">
+
+        <div class="text-center mb-4">
+
+            <h2>
+
+                Monitor Ambiental en Tiempo Real
+
+            </h2>
+
+            <p class="text-secondary">
+
+                Sensores PMS5003 + MQ135
+
+            </p>
+
+        </div>
+
+        <!-- ESTADO GENERAL -->
+
+        <div class="card shadow border-0 mb-4">
+
+            <div class="card-body text-center">
+
+                <h5>
+
+                    Estado General
+
+                </h5>
+
+                <h1 id="estadoGeneral" class="text-success">
+
+                    🟢 Buena
+
+                </h1>
+
+                <p id="descripcionEstado">
+
+                    Esperando datos...
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TARJETAS -->
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🌡 Temperatura</h5>
+
+                        <h2 id="temperatura">-- °C</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>💧 Humedad</h5>
+
+                        <h2 id="humedad">-- %</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🫧 CO₂</h5>
+
+                        <h2 id="co2">-- ppm</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🌫 PM1.0</h5>
+
+                        <h2 id="pm1">--</h2>
+
+                        <small>µg/m³</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🌫 PM2.5</h5>
+
+                        <h2 id="pm25">--</h2>
+
+                        <small>µg/m³</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🌫 PM10</h5>
+
+                        <h2 id="pm10">--</h2>
+
+                        <small>µg/m³</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🧪 Índice de Gas</h5>
+
+                        <h2 id="gas">--</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card text-center h-100">
+
+                    <div class="card-body">
+
+                        <h5>🚨 Clasificación Detectada</h5>
+
+                        <h4 id="clasificacion">
+
+                            Esperando datos...
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GRÁFICO -->
+
+        <div class="card shadow border-0 mt-4">
+
+            <div class="card-header bg-primary text-white">
+
+                Evolución PM2.5 en Tiempo Real
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="graficoPM25"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <div class="card shadow border-0 mt-4">
+
+            <div class="card-header bg-success text-white">
+
+                Información del Sistema
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <strong>Estado</strong>
+
+                        <h5 id="estadoSistema">
+
+                            --
+
+                        </h5>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <strong>Simulación</strong>
+
+                        <h5 id="simulacion">
+
+                            --
+
+                        </h5>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <strong>Progreso</strong>
+
+                        <div class="progress">
+
+                            <div
+                                id="barraProgreso"
+                                class="progress-bar progress-bar-striped progress-bar-animated"
+                                style="width:0%">
+
+                                0%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <strong>Tiempo</strong>
+
+                        <h6 id="tiempo">
+
+                            --
+
+                        </h6>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <strong>ID Muestra</strong>
+
+                        <h6 id="sample">
+
+                            --
+
+                        </h6>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <strong>Última Lectura</strong>
+
+                        <h6 id="lectura">
+
+                            --
+
+                        </h6>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMENDACIONES -->
+
+        <div class="card shadow border-0 mt-4">
+
+            <div class="card-header bg-warning">
+
+                Recomendaciones
+
+            </div>
+
+            <div class="card-body">
+
+                <ul id="recomendaciones">
+
+                    <li>Esperando información...</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- ÚLTIMA ACTUALIZACIÓN -->
+
+        <div class="text-end mt-3">
+
+            <small class="text-secondary">
+
+                Última actualización:
+
+                <span id="ultimaActualizacion">
+
+                    --
+
+                </span>
+
+            </small>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/monitor.js"></script>
+
+</body>
+
+</html>
